@@ -1,0 +1,68 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Forecasting the course of an epidemic can support the planning of health
+services, but useful predictions must remain reliable as disease dynamics
+and surveillance practices change. COVID-19, caused by SARS-CoV-2,
+provided a demanding setting for this problem
+\cite{coronaviridae2020species,wang2020updated}.
+Daily surveillance records offer information about epidemic trajectories,
+yet the quantities derived from them depend on reporting delays, missing
+dates, and definitions of recovery. Clinical studies of viral clearance
+and patient outcomes further illustrate why a single fixed duration
+cannot fully describe individual disease courses
+\cite{mancuso2020temporal,zhou2020clinical}.
+Consequently, forecasting a reconstructed active-case series requires
+distinguishing its operational definition from the underlying number of
+infectious people.
+
+Compartmental models provide an interpretable starting point. The
+susceptible--infected--recovered (SIR) framework describes transmission
+through interactions between population compartments; its SIRD extension
+represents deaths separately
+\cite{kermack1927contribution,AndersonAndMay,brauerEpidemiology}.
+These models connect observed epidemic curves to assumptions about
+transmission and removal, making them useful for studying disease
+dynamics \cite{DiekmannEpidemio,KeelingEpidemio}.
+However, interpretability alone does not ensure predictive accuracy.
+Changes in behavior, interventions, and case ascertainment can make
+parameters estimated from one interval unsuitable for another. The
+limitations documented for SIR-based COVID-19 forecasts motivate testing
+alternative approaches under the same evaluation conditions
+\cite{Moein2021,Rahimi2021}.
+
+Statistical and neural models offer different ways to extract predictive
+information from historical observations. Autoregressive integrated
+moving average (ARIMA) models describe temporal dependence through
+autoregression, differencing, and moving-average terms
+\cite{box2015timeseries}. Multilayer perceptrons (MLPs) learn nonlinear
+maps from recent observations to future values
+\cite{rumelhart1986learning}.
+Lightweight architectures such as SparseTSF and CycleNet explicitly
+exploit recurring temporal patterns
+\cite{lin2024sparsetsf,lin2024cyclenet}.
+More recently, pretrained models have made it possible to forecast
+unseen series without fitting their weights to each target dataset.
+Their broad training experience is attractive, but performance on
+general forecasting benchmarks does not establish their suitability for
+a particular epidemic series.
+
+This work compares these modeling approaches for 30-day forecasting of
+COVID-19 active cases among residents of Paran\'a, Brazil, using records
+from the state health department \cite{paginaSecretariaEstadual}.
+Active cases are reconstructed from cumulative cases, recoveries, and
+deaths using the project's date-processing rules. Eleven configurations
+are considered: SIRD \cite{anastassopoulou2020sird},
+ARIMA \cite{box2015timeseries}, MLPs implemented in scikit-learn
+\cite{rumelhart1986learning,pedregosa2011scikit} and PyTorch
+\cite{rumelhart1986learning,paszke2019pytorch}, a PyTorch MLP augmented
+with simulated SIR data \cite{kermack1927contribution},
+SparseTSF \cite{lin2024sparsetsf,lin2026sparsetsf},
+CycleNet \cite{lin2024cyclenet}, Mantis~2 \cite{dudley2026mantis2},
+TimesFM-3 \cite{das2024timesfm,google2026timesfm3},
+Chronos-2 \cite{ansari2025chronos2}, and TiRex-2
+\cite{podest2026tirex2}. The simulation-augmented MLP is an experimental
+configuration of this study.
+Using matched rolling forecast origins and a common scored horizon, the
+comparison examines how these approaches perform on the same regional
+target, including their sensitivity to configuration tuning.

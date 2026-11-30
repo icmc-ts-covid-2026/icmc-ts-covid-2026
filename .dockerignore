@@ -1,0 +1,11 @@
+.git
+.gitignore
+.venv
+.cache
+__pycache__
+*.py[cod]
+data
+output
+research_notes
+reports
+.DS_Store

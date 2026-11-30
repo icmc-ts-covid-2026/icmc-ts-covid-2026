@@ -1,0 +1,166 @@
+\section{Methodology}
+\label{sec:methodology}
+
+\subsection{Data and target}
+We use the SESA case archive for Paraná (through 21 November 2023). Each
+record yields an estimated infection date from symptom onset and diagnosis
+dates (5-day diagnosis delay) and an estimated recovery date (14-day recovery
+window). Cumulative cases, recoveries, and deaths define the daily active
+cases
+\begin{equation}
+\label{eq:method_active}
+I(t)=C(t)-R(t)-D(t),
+\end{equation}
+which is our forecasting target and the counterpart of the infected
+compartment of \eqref{eq:class_sird_system}. The series is statewide and
+daily; missing days are zero-filled before accumulation.
+
+\subsection{Chronological benchmark}
+We split the calendar into disjoint training, validation, and test
+partitions (64/16/20\% of days). Tuning reads only train/validation windows;
+the test partition is scored once, after configurations are frozen. Forecast
+origins are spaced by one day, each horizon is 30 days, and only origins
+whose full target lies inside a partition are used. Local and reconstruction
+models use context lengths $L\in\{14,30,60\}$ days; foundation models
+additionally use $L\in\{512,1024\}$. Weekly models generate 35 days and are
+trimmed to 30 to preserve their internal weekly structure.
+
+\subsection{Window normalization}
+Every learned model receives the same per-window preprocessing: an
+input-only standardizer fitted on the past context,
+\begin{equation}
+\label{eq:method_scaler}
+\tilde x = \frac{x-\mu_L}{\sigma_L},
+\qquad
+\hat y = \sigma_L\,\tilde y + \mu_L,
+\end{equation}
+with context mean $\mu_L$ and standard deviation $\sigma_L$. Forecasts are
+rescaled and clipped to $[0,\infty)$. This is the only preprocessing shared
+across models; foundation models apply their own internal scaling on top.
+
+\subsection{Previous work}
+The SIRD model and the original Paran\'a data pipeline of
+\eqref{eq:class_sird_system} originate from the undergraduate thesis (TCC) of
+Vitor Pereira Matias, one of the authors, which fitted the compartmental
+model to state surveillance records. The present study extends that baseline:
+SIRD is retained as an unchanged reference, and the statistical, neural, and
+pretrained models are added under a common, rolling-origin evaluation.
+
+\subsection{Hyperparameter search}
+We tune with Optuna, using TPE for stochastic models and exhaustive grids for
+deterministic and foundation models (context length). Each study enqueues the
+original configuration to guarantee coverage, refits every candidate on the
+same origins, and records per-origin and per-lead metrics. Stochastic models
+are evaluated over three seeds. Validation-selected configurations are sealed
+before the test partition is scored, and studies resume from a database.
+
+\subsection{Metrics}
+Let $e_{o,h}=\lvert \hat y_{o,h}-y_{o,h}\rvert$ be the absolute error at
+origin $o$ and lead $h$. We report the mean absolute error, a mean absolute
+percentage error with unit-denominator safeguard, and the weighted absolute
+percentage error:
+\begin{equation}
+\label{eq:method_metrics}
+\mathrm{MAE}=\bar e,
+\qquad
+\mathrm{MAPE}=\overline{\frac{e_{o,h}}{\max(\lvert y_{o,h}\rvert,1)}}\cdot100,
+\qquad
+\mathrm{WAPE}=\frac{\sum_{o,h} e_{o,h}}{\sum_{o,h}\lvert y_{o,h}\rvert}\cdot100.
+\end{equation}
+
+\subsection{Models}
+\label{sec:models}
+We compare eleven forecasting configurations, spanning compartmental,
+statistical, neural, and pretrained families.
+
+\subsubsection{SIRD}
+\label{sec:model_sird}
+
+The SIRD model divides the population into susceptible $S(t)$, infected
+$I(t)$, recovered $R(t)$, and deceased $D(t)$ individuals
+\cite{kermack1927contribution}. With dynamics regulated by a system of ODE equations
+\begin{equation}
+\label{eq:class_sird_system}
+\begin{aligned}
+    \frac{\mathrm{d}S}{\mathrm{d}t}
+        &= -\beta\frac{SI}{N},
+    &\qquad \frac{\mathrm{d}R}{\mathrm{d}t} &= \gamma_R I, \\
+    \frac{\mathrm{d}I}{\mathrm{d}t}
+        &= \beta\frac{SI}{N}-\gamma_R I-\gamma_D I,
+    &\qquad \frac{\mathrm{d}D}{\mathrm{d}t} &= \gamma_D I.
+\end{aligned}
+\end{equation}
+The transmission, recovery, and death rates are
+$\boldsymbol{\theta}=(\beta,\gamma_R,\gamma_D)$, respectively, and are constant per fitted window. Which are estimated using centered finite differences with least squares. For $m$ observed daily states
+$\mathbf y_k=(S_k,I_k,R_k,D_k)^{\mathsf T}$ the objective is
+\begin{equation}
+\label{eq:class_sird_fit}
+    \widehat{\boldsymbol{\theta}}
+    =\underset{\boldsymbol{\theta}\geq\mathbf 0}{\operatorname{arg\,min}}
+    \sum_{k=1}^{m-2}
+    \left\|
+        \mathbf y_{k+1}-\mathbf y_{k-1}
+        -2h\,\mathbf f(\mathbf y_k;\boldsymbol{\theta})
+    \right\|_2^2.
+\end{equation}
+where $\mathbf f$ is the solution of \eqref{eq:class_sird_system}. With the fitted rates, numerical integration produces $\widehat S(t)$, $\widehat I(t)$, $\widehat R(t)$, and
+$\widehat D(t)$. We then reconstruct $\widehat I(t)$
+against reconstructed active cases and 30-day forecast.
+
+\subsubsection{MLP}
+Multilayer Perceptrons (MLPs) are feedfoward neural networks composed of an input layer, one or more hidden layers, and an output layer. Each neuron connects to the neurons in the next layer, applying linear transformations and non-linear activation functions.
+
+\paragraph{MLP sklearn}
+Our work implements a multi-output \textbf{MLPRegressor} from \textbf{scikit-learn} containing three hidden layers of 32 neurons each, \textbf{tanh} activation functions and the \textbf{lbfgs} optimizer with a maximum of 3000 iterations.
+
+Since it does not support dropout or normalization layers, the scikit-learn implementation is not the ideal one for this task.
+
+\paragraph{MLP PyTorch}
+Our \textbf{PyTorch} MLP implementation features five hidden layers of 256 units each and a 0.1 dropout rate. The network is trained using the \textbf{AdamW} optimizer with mini-batching and an early stopping mechanism with a patience of 40 epochs.
+
+\paragraph{Data augmentation with Synthetic simulations}
+We implemented a data augmentation method that generates 3000 synthetic curves using the \textbf{SIR} model and adds noise to the simulated data, introducing variability in the observations.
+
+\subsubsection{ARIMA}
+The Autoregressive Integrated Moving Average (ARIMA) model is a statistical framework used to analyze and forecast univariate time series data. It models a time series using its own historical values and past prediction errors, and incorporates a preprocessing step to capture trends and non-stationary behaviors.
+
+The model has three parameter components. The autoregressive ($p$) component expresses the current observation as a linear combination of its $p$ preceding values. The integrated ($d$) denotes the degree of differencing needed to strip away deterministic or stochastic trends and render the series stationary. The moving average ($q$) component models the current value as a linear combination of the previous $q$ forecast residuals.
+
+\subsubsection{Mantis 2}
+Mantis 2 is a general-purpose foundation model designed for probabilistic infectious disease forecasting across different pathogens, geographic location and surveillance setting without requiring retraining for specific diseases. It forecasts up to six variables (such as cases, hospitalizations and deaths) up to sixteen weeks into the future. The model can hold nearly a decade of context data for it's prediction.
+
+The model is built upon a 121 milion parameter Chronos-2 transformer with pretrained weights. It divides weekly inputs into 16-week patches and alternates between temporal attention in individual group series and group attention across related variables. Mantis 2 also incorporates cyclic sine and cosine calendar covariates to capture seasonality, alongside a latent feedback recurrence mechanism that performs two extra encode passes over hidden representations before outputting 21 quantiles directly in a single shot.
+
+\subsubsection{SparseTSF}
+The SparseTSF model\cite{lin2024sparsetsf} is a channel independent approach to long-term time series forecasting that decouples the periodicity and trend by downsampling the original data with constant periodicity into subsequences, and the predictions are then made on these simplified time series. After prediction, the subsequences are upsampled back to create the complete forecast. This proposed approach is called \textit{Cross-Period Sparse Forecasting} and simplifies the forecasting into a trend prediction task.
+
+To mitigate the effect of outliers, the model performs a sliding aggregation before downsampling the data. This also helps with the loss of information that comes with utilizing a single data point from each period. Additionally, the input is normalized by subtracting its mean which is added back after the model's output.
+
+For the forecasting, a single linear layer is used with predicting the downsampled time series, which is trained using the Mean Squared Error as the loss. This \textit{Cross-Period Sparse Forecasting} approach results in a model with fewer than $1k$ parameters while still attaining competitive predictive accuracy and robust generalization.
+
+\subsubsection{CycleNet}
+The CycleNet model\cite{lin2024cyclenet} explicitly models the periodic patterns of time series to perform long-horizon forecasting with a technique named Residual Cycle Forecasting (RCF). The proposed method creates a collection of learnable recurrent cycles all of equal length, with each channel of the time series having one of these cycles. The sequences are initialized at zero, and are obtained through gradient backpropagation alongside the training of the backbone.
+
+The network architecture starts by subtracting the individual cycles from their respective channels, obtaining a residual component that is then passed through the backbone in order to obtain the predictions. The cyclic components are then added back into the predicted residual components resulting in the forecasted time series.
+
+Two different backbones are used in CycleNet, a single-layer Linear model and a dual-layer MLP. With these simple networks, the model obtains consistent state-of-the-art performance across multiple domains and offers significant efficiency advantages.
+
+\subsubsection{TimesFM-3}
+Using a decoder-only transformer architecture, TimesFM-3\cite{das2024timesfm} is a zero-shot foundation model that forecasts for multivariate time series with contiguous patch masking to generate its results in a single forward pass. The model works with patches of size 32 that, after being tokenized, pass through an input residual block before entering the main transformer stack.
+
+There are two distinct attention mechanisms in the network, the causal temporal attention allows the tokens to look at past tokens of its own time series component, integrating temporal patterns without looking forward in time in order to preserve causality. The other mechanism is the full variate attention, where tokens can look at all the other time series in its own time step, which allows for cross-series correlations to be learned.
+
+These two attention mechanisms in the main transformer block alternate for several layers, filling in all horizon patches simultaneously and generating final predicted patches after and output residual block.
+
+\subsubsection{Chronos-2}
+
+Chronos-2\cite{ansari2025chronos2} is an encoder-only transformer model with two attention layers that performs time series forecasting for univariate, multivariate, and covariate-informed tasks. The time attention layer is the first one of the model, applying self attention along time and aggregating information across patches of the same input dimension with rotary position embeddings\cite{rotarypositionembedding}.
+
+The second attention mechanism is denominated group attention and aggregates information across time series of the same group at the same time step. A group may be a single time series, a set of time series with shared source or metadata, a set of variates with shared dynamics or a set of target(s), past-only covariates and known covariates.
+
+The embeddings are generated by a sequence of alternating time and group attention layers, which are then fed into a residual block to generate the direct multi-step quantile forecast.
+
+\subsubsection{TiRex-2}
+TiRex-2 is a recurrent time series foundation model that extends the univariate TiRex architecture to handle multivariate forecasting alongside both past-observed and future-known covariates, such as calendar features or scheduled interventions. It mantains a compact recurrent state that supports true streaming inference at a constant computational memory cost per patch. The model adapts its active capacity to the task, activating 38.4 milion parameters in univariate mode by bypassing its covariate layers, and activates an additional 44.1 milion parameters for tasks involving multivariate inputs or covariates.
+
+The model preprocesses each time series using a binary-aware tail-compressing scaler, before dividing sequences into non-overlapping patches of 32 time steps. The network alternates between a 12-block xLSTM time mixer (combining mLSTM and sLSTM blocks) and an asymmetric group-attention variate mixer. In the time mixer, target series and past covariates are processed foward in time, while future-known covariate goes through a weight-tied bidirectional pass to capture both past and upcoming context. To prevent future target information from leaking backward through those bidrectional covariates, the variate mixer applies an asymmetric attetion mask allowing target queries to read covariate keys while blocking covariate queries from atending to target keys.

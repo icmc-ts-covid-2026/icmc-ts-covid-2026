@@ -1,0 +1,2 @@
+model,seed,origins,mae,rmse,bias,wis,coverage_50,coverage_80,coverage_95,width_50,width_80,width_95
+timesfm3,2024,12.0,54.799278622581845,63.653410813135935,-54.00789097377232,,,0.6488095238095238,,,92.4065173921131,

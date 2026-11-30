@@ -1,0 +1,41 @@
+Bootstrap: docker
+From: python:3.13-slim
+
+%files
+    pyproject.toml /opt/covid-parana/pyproject.toml
+    uv.lock /opt/covid-parana/uv.lock
+    README.md /opt/covid-parana/README.md
+
+%post
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update
+    apt-get install -y --no-install-recommends git libgomp1 build-essential htop nvtop
+    rm -rf /var/lib/apt/lists/*
+    python -m pip install --no-cache-dir uv==0.13.0
+    mkdir -p /workspace
+    export UV_PROJECT_ENVIRONMENT=/opt/venv
+    export UV_EXCLUDE_NEWER_SPAN=P7D
+    cd /opt/covid-parana
+    uv sync
+
+%environment
+    export PYTHONUNBUFFERED=1
+    export PYTHONDONTWRITEBYTECODE=1
+    export UV_PROJECT_ENVIRONMENT=/opt/venv
+    export UV_EXCLUDE_NEWER_SPAN=P7D
+    export CC=gcc
+    export VIRTUAL_ENV=/opt/venv
+    export PATH="/opt/venv/bin:$PATH"
+    export HF_HOME=/workspace/.cache/huggingface
+    export HF_HUB_CACHE=/workspace/.cache/huggingface/hub
+    export HF_XET_CACHE=/workspace/.cache/huggingface/xet
+    export MPLCONFIGDIR=/workspace/.cache/matplotlib
+    export JUPYTER_TOKEN=${JUPYTER_TOKEN:-covid-parana}
+
+%startscript
+    cd /workspace
+    exec jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --IdentityProvider.token="${JUPYTER_TOKEN}" --ServerApp.root_dir=/workspace
+
+%runscript
+    cd /workspace
+    exec python "$@"

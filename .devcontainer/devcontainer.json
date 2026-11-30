@@ -1,0 +1,25 @@
+{
+  "name": "Covid Paraná Forecasting",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+  "overrideCommand": false,
+  "forwardPorts": [8888],
+  "postCreateCommand": "uv sync --locked",
+  "remoteEnv": {
+    "HF_HOME": "/workspace/.cache/huggingface",
+    "HF_HUB_CACHE": "/workspace/.cache/huggingface/hub",
+    "HF_XET_CACHE": "/workspace/.cache/huggingface/xet"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter"
+      ]
+    }
+  }
+}

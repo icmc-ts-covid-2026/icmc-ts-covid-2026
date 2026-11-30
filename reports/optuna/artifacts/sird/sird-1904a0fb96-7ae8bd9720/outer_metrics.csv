@@ -1,0 +1,2 @@
+model,seed,origins,mae,rmse,bias,wis,coverage_50,coverage_80,coverage_95,width_50,width_80,width_95
+sird,2024,6.0,274.939504616029,302.1480171255412,-273.91855393565214,,,,,,,

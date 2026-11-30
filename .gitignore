@@ -1,0 +1,31 @@
+# Generated runs
+/output/
+
+# Local Python, model caches, and editor files
+/.venv/
+/.venv-optuna/
+/.tools/
+*.egg-info/
+/.cache/
+__pycache__/
+*.py[cod]
+/.idea/
+.DS_Store
+
+# Generated Apptainer images and build logs
+/containers/*.sif
+/containers/*.log
+
+# LaTeX build artifacts
+/latex/*.aux
+/latex/*.bbl
+/latex/*.blg
+/latex/*.bcf
+/latex/*.fdb_latexmk
+/latex/*.fls
+/latex/*.log
+/latex/*.out
+/latex/*.pdf
+/latex/*.run.xml
+/latex/*.synctex.gz
+/latex/*.toc

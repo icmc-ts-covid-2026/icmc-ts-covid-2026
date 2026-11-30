@@ -1,0 +1,2 @@
+mae,rmse,bias,origin_mae_std,origin_mae_max,runtime_seconds_per_call,training_seconds_per_call,inference_seconds_per_call,calls
+305.68652271089104,333.39330217832526,-305.68652271089104,94.42728176589931,449.0958077566964,0.009942670197536549,0.0,0.008099662605673075,6

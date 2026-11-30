@@ -1,0 +1,163 @@
+\documentclass[12pt]{article}
+
+% Packages
+\usepackage[
+a4paper,
+left=3cm,
+right=3cm,
+top=2cm,
+bottom=2cm,
+includehead,
+includefoot,
+headheight=15pt,
+%showframe,
+]{geometry}
+\usepackage[toc,page]{appendix}
+\usepackage{graphicx}
+\usepackage{titling}
+\usepackage{indentfirst}
+\usepackage{titlesec}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian,english]{babel}
+\usepackage{amsfonts,amsthm,amsmath,amssymb}
+\usepackage[normalem]{ulem}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{diagbox}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{natbib}
+\setcitestyle{numbers,square,comma,super}
+\makeatletter
+\renewcommand\NAT@citesuper[3]{\ifNAT@swa
+  \if*#2*\else#2\NAT@spacechar\fi
+  \unskip\kern\p@\raisebox{.6ex}{\hbox{\fontsize{9}{9}\selectfont\NAT@@open#1\NAT@@close}}%
+  \if*#3*\else\NAT@spacechar#3\fi\else #1\fi\endgroup}
+\makeatother
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{labelfont=bf}
+\usepackage{setspace}
+\onehalfspacing
+\newcommand{\addcite}[1]{%
+  \textsuperscript{\textcolor{red}{[cite #1]}}%
+}
+\newcommand{\vitor}[1]{{\large\textbf{\textcolor{blue}{[Vitor: #1]}}}}
+
+\usepackage{soul}
+\newcommand{\tiago}[1]{{\color{brown}[tiago: #1]}}
+
+
+\date{\today}
+\renewcommand{\title}{Covid Pandemic\\Forecasting}
+\newcommand{\subtitle}{\phantom{a}}
+\renewcommand{\author}{Vitor Pereira Matias}
+\newcommand{\advisor}{\href{https://sites.google.com/icmc.usp.br/apneto/}{Dr. Afonso Paiva Neto }}
+\newcommand{\coadvisor}{\href{https://sites.google.com/site/tiagonovellodebrito}{Dr. Tiago Novello de Brito }}
+\newcommand{\abroadguibas}{\href{https://profiles.stanford.edu/leonidas-guibas}{Dr. Leonidas Guibas}}
+\newcommand{\perazzo}{\href{https://scholar.google.com/citations?user=tyJxpqQAAAAJ&hl=pt-BR}{Msc. Daniel Perazzo}}
+\newcommand{\advisorS}{\href{https://sites.google.com/icmc.usp.br/apneto/}{Afonso Paiva}}
+\newcommand{\coadvisorS}{\href{https://sites.google.com/site/tiagonovellodebrito}{Tiago Novello}}
+\newcommand{\abroadguibasS}{\href{https://profiles.stanford.edu/leonidas-guibas}{Leonidas Guibas}}
+\newcommand{\perazzoS}{\href{https://scholar.google.com/citations?user=tyJxpqQAAAAJ&hl=pt-BR}{Daniel Perazzo}}
+\usepackage{hyperref}
+\definecolor{autorefcolor}{HTML}{006D77}
+\definecolor{sigblue}{rgb}{0.21,0.49,0.84}
+\hypersetup{
+    colorlinks,
+    linkcolor={autorefcolor},
+    citecolor={sigblue},
+    urlcolor={sigblue}
+}
+
+%Common Number Sets
+\newcommand{\R}{\mathbb{R}} % Real numbers
+\newcommand{\C}{\mathbb{C}} % Complex numbers
+\newcommand{\Q}{\mathbb{Q}} % Rationals
+\newcommand{\Z}{\mathbb{Z}} % Integers
+\newcommand{\N}{\mathbb{N}} % Naturals
+\newcommand{\F}{\mathbb{F}} % Generic field
+\newcommand{\Rsub}[1]{\mathbb{R}^{#1}} % Real numbers with dimension
+\newcommand{\Rt}{\mathbb{R}^{3}} % Real numbers with dimension 3
+
+
+%Bold Vectors / Matrices
+\newcommand{\vect}[1]{\boldsymbol{#1}}   % bold vector, e.g. \vect{x}
+\newcommand{\mat}[1]{\mathbf{#1}}    % bold matrix, e.g. \mat{A}
+
+
+%(alternatively, \boldsymbol for bolding Greek letters: \boldsymbol{\alpha})
+
+%Standard Operators
+\DeclareMathOperator{\id}{id}        % identity map
+\DeclareMathOperator{\rank}{rank}    % rank
+\DeclareMathOperator{\tr}{tr}        % trace
+\DeclareMathOperator{\diag}{diag}    % diagonal matrix
+\DeclareMathOperator{\grad}{grad}    % gradient
+\DeclareMathOperator{\diver}{div}    % divergence
+\DeclareMathOperator{\curl}{curl}    % curl
+
+%Probability & Statistics
+\newcommand{\E}{\mathbb{E}}          % expectation
+\newcommand{\Var}{\mathrm{Var}}      % variance
+\newcommand{\Cov}{\mathrm{Cov}}      % covariance
+\newcommand{\Prob}{\mathbb{P}}       % probability
+\newcommand{\indep}{\perp \!\!\! \perp} % independence symbol
+
+%Set Theory
+\newcommand{\set}[1]{\left\{\,#1\,\right\}} % sets with spacing
+\newcommand{\powerset}{\mathcal{P}}         % power set
+\newcommand{\comp}[1]{#1^{\mathsf{c}}}      % complement
+
+%Calculus / Analysis
+\newcommand{\dd}{\,\mathrm{d}}          % differential
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}} % partial derivative
+\newcommand{\od}[2]{\frac{\mathrm{d} #1}{\mathrm{d} #2}} % ordinary derivative
+
+%Inner Products & Norms
+\newcommand{\inner}[2]{\left\langle #1, #2 \right\rangle} % inner product
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}        % norm
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}         % absolute value
+
+%Shortcuts for Logic / Categories
+\newcommand{\cat}[1]{\mathbf{#1}}     % category names, e.g. \cat{Set}, \cat{Grp}
+\newcommand{\impl}{\;\Rightarrow\;}   % implication
+
+\setcounter{tocdepth}{1}
+
+\begin{document}
+\renewcommand{\tableautorefname}{Tab.}
+\input{pre_text/pre_text}
+
+\begingroup
+\hypersetup{linkcolor={sigblue}}
+\normalsize
+\doublespacing
+\makeatletter
+\renewcommand{\l@section}[2]{\@dottedtocline{1}{0em}{1.5em}{#1}{#2}}
+\section*{\normalsize\contentsname}
+\begin{multicols}{2}
+\@starttoc{toc}
+\end{multicols}
+\makeatother
+\endgroup
+\setcounter{page}{1}
+
+
+\input{sections/introduction}
+\input{sections/relatedwork}
+\input{sections/methodology}
+\input{sections/results}
+
+\begingroup
+\singlespacing
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{3pt}
+\bibliographystyle{proposal}
+\bibliography{sample}
+\endgroup
+\end{document}

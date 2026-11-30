@@ -1,0 +1,3 @@
+model,seed,origins,mae,rmse,bias,wis,coverage_50,coverage_80,coverage_95,width_50,width_80,width_95
+sparsetsf,2024,12.0,36.34109167825608,45.51533459975561,-18.81173156556629,,,,,,,
+sparsetsf,2025,12.0,37.32923289707729,46.72610108110567,-20.432525657472155,,,,,,,

@@ -1,0 +1,38 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.bcf
+*.run.xml
+*.synctex(busy)
+
+# Generated output and local PDF inspection files
+output/*
+!output/main.pdf
+tmp/
+
+# Local contributor notes and working documents
+AGENTS.md
+docs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+
+# scripts
+/scripts/

@@ -1,0 +1,65 @@
+\section{Related Work}
+\label{sec:related_work}
+
+Mathematical epidemiology connects population-level disease patterns
+with explicit assumptions about transmission. Historical developments
+include Bernoulli's analysis of smallpox, revisited by Dietz and
+Heesterbeek \cite{dietz2002daniel}, and Hamer's discussion of epidemic
+variation \cite{HAMER}. Kermack and McKendrick formalized a compartmental
+theory of epidemics and subsequently investigated endemicity
+\cite{kermack1927contribution,kermack1932contributions,kermack1933contributions}.
+This tradition supplies the mechanistic basis of the SIRD model used
+in our comparison.
+
+During COVID-19, researchers adapted compartmental models to changing
+outbreak conditions. Cooper et al.\ \cite{cooper2020sir} modified the
+SIR framework to accommodate surges in susceptible populations.
+Loli Piccolomini and Zama explored adaptive and forced SEIRD formulations
+for Italy \cite{piccolomini2020preliminary,loli2020monitoring}, while
+Law et al.\ \cite{Law2020} used time-varying transmission to model
+declining spread during lockdown in Malaysia.
+Cirilo et al.\ \cite{cirilo2021one} studied epidemic trajectories in the
+United States, Brazil, and Colombia.
+These studies illustrate the flexibility of mechanistic modeling;
+Moein et al.\ \cite{Moein2021} also document difficulties in extrapolating
+SIR fits beyond the observed interval. Rahimi et al.\ \cite{Rahimi2021}
+review the broader range of COVID-19 forecasting approaches.
+
+Data-driven methods relax explicit compartmental assumptions. ARIMA
+provides a classical statistical reference \cite{box2015timeseries},
+whereas MLPs learn nonlinear predictors through weight optimization
+\cite{rumelhart1986learning}. Our MLP implementations and simulation
+augmentation are experimental configurations of this established family.
+For efficient neural forecasting, SparseTSF separates cross-period
+trends through sparse modeling \cite{lin2024sparsetsf}; its extended
+formulation also includes an MLP variant \cite{lin2026sparsetsf}.
+CycleNet learns recurrent cycles and forecasts their residuals
+\cite{lin2024cyclenet}. Their general-purpose forecasting results
+motivate evaluation on epidemic data, without presupposing that such
+patterns remain stable throughout an outbreak.
+
+Recent machine learning research also combines epidemic structure with
+flexible predictors. At NeurIPS, Arik et al.\ \cite{arik2020interpretable}
+integrated learned components with compartmental dynamics, and
+Kamarthi et al.\ \cite{kamarthi2021doubt} modeled predictive uncertainty
+with functional neural processes. Gupta et al.\ \cite{gupta2022operators}
+formulated COVID-19 forecasting using neural operators at ICLR.
+Whiteley and Rimella's AISTATS work \cite{whiteley2021inference} addresses
+inference in stochastic epidemic models, a complementary estimation
+problem. More recently, EpiDiff combined mechanistic guidance with
+diffusion forecasting at ICML \cite{min2026epidiff}.
+
+Pretraining introduces another source of transferable information.
+Chronos-2 supports zero-shot forecasting across several task types
+\cite{ansari2025chronos2}; TimesFM established a pretrained forecasting
+family \cite{das2024timesfm}, whose version~3 model card identifies the
+release used here \cite{google2026timesfm3}. TiRex-2 extends recurrent
+pretrained forecasting to multivariate data \cite{podest2026tirex2}.
+For epidemics specifically, Mantis~2 combines simulated outbreaks and
+surveillance data \cite{dudley2026mantis2}, and CAPE uses compartmental
+prototypes in pretraining \cite{liu2026cape}.
+Panja et al.'s NeurIPS workshop comparison \cite{panja2025zeroshot}
+directly examines zero-shot epidemic forecasting.
+Our study complements this literature with a matched regional
+comparison spanning mechanistic, statistical, locally trained neural,
+and pretrained models.

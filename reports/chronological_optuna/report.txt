@@ -1,0 +1,59 @@
+PyTorch MLP + Sim Optuna: verified results
+
+Goal achieved: mean independent-seed full-test MAPE 27.001735%.
+Mean MAE: 684.863354 active cases.
+Seeds: 42: 26.089136%, 43: 27.382726%, 44: 27.533342%.
+Seed sample standard deviation: 0.793913 percentage points.
+
+Separate validation-selected equal-weight prediction ensemble:
+MAPE 25.832414%; MAE 645.584713.
+Validation-only damping selected lambda 1: no additional adjustment.
+
+Predeclared training-plus-validation refit:
+Mean MAPE 29.451474%; MAE 782.454842.
+Refit seeds: 42: 30.596460%, 43: 30.963924%, 44: 26.794038%.
+Refit epochs frozen from late validation: {'42': 53, '43': 93, '44': 13}.
+
+Final study: 54 completed trials, 46 pruned,
+0 failures; 27 finalist fits (3 candidates x 3 seeds x 3 causal folds).
+Earlier two 200-trial studies did not meet the goal; outputs are retained.
+Winner selected only by mean fold validation MAPE + 0.25 population SD,
+averaged over seeds. No test-driven trial/configuration/seed selection.
+
+Configuration: 45-day context, 30-day horizon, two 16-unit ReLU layers,
+zero frozen biases, reconstruction head, last-value residual baseline.
+AdamW lr 0.008706744150545936, weight decay 8.108775874580004e-05.
+Batch 32; 1000 requested SIR curves, 713 accepted synthetic windows;
+synthetic loss weight 0.30000354069041285,
+reconstruction loss weight 0.21734737053772726.
+Relative real/synthetic losses share consistent units. Training MAPE floor
+is 10% of input mean; reported MAPE always uses the unchanged one-case floor.
+The bias-free architecture scales predictions proportionally with case counts.
+
+Restored train-only models trained through 2022-07-20 and selected using
+validation ending 2023-02-22. Development refits train through 2023-02-22.
+All use identical test targets from 2023-02-23 through 2023-11-21:
+243 complete forecast origins x 30 leads = 7290 predictions per seed.
+Metrics average all origin/lead pairs. They are not the metrics of the
+sparse forecast blocks shown in the PDFs.
+
+Original CycleNet mean test MAPE: 30.475770%.
+Primary MLP mean difference: -3.474036 percentage points.
+Paired 95% circular 30-origin block interval: [-6.840107818808135, 1.496248303377175].
+This interval includes zero: these data do not establish clear superiority.
+The interval is conditional on fitted seeds and does not capture study selection.
+The test period was repeatedly examined during exploratory development;
+results are exploratory, not an independent prospective accuracy guarantee.
+
+Audits independently recomputed metrics, checked identical targets/leads,
+validated frozen decisions and hashes, reloaded weights to reproduce
+predictions, and verified synthetic training and proportional scaling.
+Six focused tests passed. CPU execution used the locked Apptainer environment.
+
+forecast_comparison.pdf: CycleNet seed 42 vs three-seed MLP ensemble.
+forecast_comparison_seed42.pdf: CycleNet seed 42 vs MLP seed 42.
+Both show test-set forecasts spaced every 30 days; final displayed block
+contains 2 days. No footer sentence or MAE/MAPE subplot boxes.
+Original chronological benchmark outputs were preserved.
+
+Full artifacts: output/mlp_sim_homogeneous_optuna_20261130_112800/releases/f6a4322818fe47aeeeb615546b5eed182a86c67305f4c0a381d7c3e92a7513a2

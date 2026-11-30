@@ -1,0 +1,27 @@
+services:
+  jupyter:
+    build:
+      context: .
+      dockerfile: .devcontainer/Dockerfile
+    working_dir: /workspace
+    ports:
+      - "${JUPYTER_PORT:-8888}:8888"
+    environment:
+      JUPYTER_TOKEN: "${JUPYTER_TOKEN:-covid-parana}"
+    volumes:
+      - .:/workspace
+
+  optuna:
+    build:
+      context: .
+      dockerfile: .devcontainer/Dockerfile
+    profiles: ["optuna"]
+    working_dir: /workspace
+    environment:
+      HF_HOME: /workspace/.cache/huggingface
+      HF_HUB_CACHE: /workspace/.cache/huggingface/hub
+      HF_XET_CACHE: /workspace/.cache/huggingface/xet
+    volumes:
+      - .:/workspace
+    entrypoint: ["python", "-m", "scripts.tune_models"]
+    command: ["--device", "cpu", "--output", "/workspace/output/hpo"]

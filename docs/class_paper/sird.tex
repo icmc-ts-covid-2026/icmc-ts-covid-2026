@@ -1,0 +1,45 @@
+\subsection{SIRD}
+\label{sec:model_sird}
+
+The SIRD model divides the population into susceptible $S(t)$, infected
+$I(t)$, recovered $R(t)$, and deceased $D(t)$ individuals
+\cite{kermack1927contribution,anastassopoulou2020sird}.
+For a closed, homogeneously mixing population of constant size
+$N=S+I+R+D$, its dynamics are
+\begin{equation}
+\label{eq:class_sird_system}
+\begin{aligned}
+    \frac{\mathrm{d}S}{\mathrm{d}t}
+        &= -\beta\frac{SI}{N},
+    &\qquad \frac{\mathrm{d}R}{\mathrm{d}t} &= \gamma_R I, \\
+    \frac{\mathrm{d}I}{\mathrm{d}t}
+        &= \beta\frac{SI}{N}-\gamma_R I-\gamma_D I,
+    &\qquad \frac{\mathrm{d}D}{\mathrm{d}t} &= \gamma_D I.
+\end{aligned}
+\end{equation}
+The transmission, recovery, and death rates
+$\boldsymbol{\theta}=(\beta,\gamma_R,\gamma_D)$ are nonnegative and
+constant within each fitting window and forecast.
+
+We estimate these rates using centered finite differences and
+nonnegative least squares. For $m$ observed daily states
+$\mathbf y_k=(S_k,I_k,R_k,D_k)^{\mathsf T}$ and daily spacing $h=1$,
+the objective is
+\begin{equation}
+\label{eq:class_sird_fit}
+    \widehat{\boldsymbol{\theta}}
+    =\underset{\boldsymbol{\theta}\geq\mathbf 0}{\operatorname{arg\,min}}
+    \sum_{k=1}^{m-2}
+    \left\|
+        \mathbf y_{k+1}-\mathbf y_{k-1}
+        -2h\,\mathbf f(\mathbf y_k;\boldsymbol{\theta})
+    \right\|_2^2.
+\end{equation}
+where $\mathbf f$ is the right-hand side of
+\eqref{eq:class_sird_system}. The residual compares observed two-day
+changes with the corresponding finite-difference approximation.
+With the fitted rates, numerical integration from the last observed
+state produces $\widehat S(t)$, $\widehat I(t)$, $\widehat R(t)$, and
+$\widehat D(t)$. Such integration can use Runge--Kutta methods; our
+implementation uses SciPy's LSODA solver. We plot $\widehat I(t)$
+against reconstructed active cases and evaluate the 30-day forecast.

@@ -1,0 +1,201 @@
+{
+  "goal_achieved": true,
+  "primary": {
+    "validation_mape": 27.690116822193968,
+    "config": {
+      "context": 45,
+      "width": 16,
+      "depth": 2,
+      "activation": "relu",
+      "dropout": 0.0,
+      "layer_norm": false,
+      "normalizer": "fixed",
+      "transform": "standard",
+      "level_jitter": false,
+      "base": "last",
+      "skip": false,
+      "zero_init": true,
+      "learning_rate": 0.008706744150545936,
+      "weight_decay": 8.108775874580004e-05,
+      "optimizer": "adamw",
+      "batch_size": 32,
+      "curves": 1000,
+      "synthetic_weight": 0.30000354069041285,
+      "reconstruction_weight": 0.21734737053772726,
+      "mape_weight": 1.0,
+      "mape_floor": 0.1,
+      "loss": "huber",
+      "max_epochs": 250,
+      "patience": 35
+    },
+    "test": {
+      "mae": 684.8633541272883,
+      "mape_percent": 27.001734540789315,
+      "wape_percent": 26.26267553414522
+    },
+    "per_seed": [
+      {
+        "seed": 42,
+        "mae": 649.0606557817289,
+        "mape_percent": 26.089136019829105,
+        "wape_percent": 24.88973793392206
+      },
+      {
+        "seed": 43,
+        "mae": 698.4772141884384,
+        "mape_percent": 27.38272601422938,
+        "wape_percent": 26.78473060892557
+      },
+      {
+        "seed": 44,
+        "mae": 707.0521924116974,
+        "mape_percent": 27.533341588309458,
+        "wape_percent": 27.113558059588026
+      }
+    ],
+    "release": "output/mlp_sim_homogeneous_optuna_20261130_112800/releases/f6a4322818fe47aeeeb615546b5eed182a86c67305f4c0a381d7c3e92a7513a2",
+    "target_mape": 30,
+    "target_achieved": true,
+    "interpretation": "previously examined; exploratory comparison"
+  },
+  "ensemble": {
+    "model": "PyTorch MLP + Sim, three-seed prediction ensemble",
+    "selected_by_validation": true,
+    "validation_objective": 26.01736958797413,
+    "test": {
+      "mae": 645.5847126308836,
+      "mape_percent": 25.83241399717091,
+      "wape_percent": 24.75644482282823
+    },
+    "target_achieved": true,
+    "output": "output/mlp_sim_homogeneous_optuna_20261130_112800/releases/f6a4322818fe47aeeeb615546b5eed182a86c67305f4c0a381d7c3e92a7513a2/seed_ensemble",
+    "test_interpretation": "previously examined; exploratory",
+    "aggregation": "average predictions, not average individual-fit scores"
+  },
+  "development_refit": {
+    "config": {
+      "context": 45,
+      "width": 16,
+      "depth": 2,
+      "activation": "relu",
+      "dropout": 0.0,
+      "layer_norm": false,
+      "normalizer": "fixed",
+      "transform": "standard",
+      "level_jitter": false,
+      "base": "last",
+      "skip": false,
+      "zero_init": true,
+      "learning_rate": 0.008706744150545936,
+      "weight_decay": 8.108775874580004e-05,
+      "optimizer": "adamw",
+      "batch_size": 32,
+      "curves": 1000,
+      "synthetic_weight": 0.30000354069041285,
+      "reconstruction_weight": 0.21734737053772726,
+      "mape_weight": 1.0,
+      "mape_floor": 0.1,
+      "loss": "huber",
+      "max_epochs": 250,
+      "patience": 35
+    },
+    "epochs": {
+      "42": 53,
+      "43": 93,
+      "44": 13
+    },
+    "release": "output/mlp_sim_homogeneous_optuna_20261130_112800/releases/f6a4322818fe47aeeeb615546b5eed182a86c67305f4c0a381d7c3e92a7513a2/development_refit",
+    "validation_mape": 27.690116822193968,
+    "per_seed": [
+      {
+        "seed": 42,
+        "mae": 806.1833017168713,
+        "mape_percent": 30.596459688188865,
+        "wape_percent": 30.91497062361578
+      },
+      {
+        "seed": 43,
+        "mae": 843.8801106310349,
+        "mape_percent": 30.96392401700554,
+        "wape_percent": 32.36054229162673
+      },
+      {
+        "seed": 44,
+        "mae": 697.3011127676002,
+        "mape_percent": 26.794038289256257,
+        "wape_percent": 26.739630269091975
+      }
+    ],
+    "test": {
+      "mae": 782.4548417051689,
+      "mape_percent": 29.45147399815022,
+      "wape_percent": 30.005047728111492
+    },
+    "training": "development refit with validation-frozen epochs",
+    "target_achieved": true,
+    "interpretation": "previously examined test period; exploratory"
+  },
+  "audit": {
+    "passed": true,
+    "origins": 243,
+    "leads": 30,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "trial_counts": {
+      "RUNNING": 0,
+      "COMPLETE": 54,
+      "PRUNED": 46,
+      "FAIL": 0,
+      "WAITING": 0
+    },
+    "winner_selected_by_three_fold_validation_risk": true,
+    "metrics_independently_recomputed": true,
+    "saved_weights_reproduce_predictions": true,
+    "synthetic_training_verified": true,
+    "positive_scale_equivariance_verified": true,
+    "mean_test_mape": 27.001734540789315,
+    "target_achieved": true,
+    "test_mape_seed_sd": 0.7939132875402319,
+    "mape_difference_vs_cyclenet": -3.4740357983760153,
+    "paired_95pct_interval": [
+      -6.840107818808135,
+      1.496248303377175
+    ],
+    "interval_note": "2000 circular 30-origin blocks; conditional on fitted seeds; previously examined test period"
+  },
+  "variants_audit": {
+    "passed": true,
+    "ensemble_validation_selection_verified": true,
+    "ensemble_predictions_and_metrics_verified": true,
+    "calibration_lambda": 1.0,
+    "development_refit_weights_reproduce_predictions": true,
+    "development_refit_frozen_epochs_verified": true,
+    "identical_test_targets": true,
+    "origins": 243,
+    "leads": 30,
+    "seed_ensemble": {
+      "mae": 645.5847126308836,
+      "mape_percent": 25.83241399717091,
+      "wape_percent": 24.75644482282823
+    },
+    "development_refit": {
+      "mae": 782.4548417051689,
+      "mape_percent": 29.45147399815022,
+      "wape_percent": 30.005047728111492
+    }
+  },
+  "focused_tests": {
+    "passed": 6,
+    "failed": 0
+  },
+  "finalist_fits": 27,
+  "progress": {
+    "completed": 54,
+    "pruned": 46,
+    "failed": 0,
+    "best_validation_objective": 25.857919457435152
+  }
+}

@@ -1,0 +1,41 @@
+\section{Results}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{images/selected_forecasts_21x9.pdf}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{images/cyclenet_vs_pytorch_sim_test_blocks.pdf}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Formatting indicates \textbf{\underline{best}},
+\textbf{second}, and \underline{third} scores.
+}
+\label{tab:notebook-comparison}
+\begin{tabular}{lcc}
+\toprule
+Model & MAE & MAPE (\%) \\
+\midrule
+SIRD & 794.43 & 35.39 \\
+Mantis 2 & 992.86 & 51.05 \\
+SparseTSF & 1204.31 & 51.38 \\
+CycleNet & 810.69 & \textbf{30.48} \\
+TimesFM-3 & 769.07 & 34.17 \\
+Chronos-2 & 2469.84 & 73.30 \\
+TiRex-2 & \textbf{674.98} & \underline{32.54} \\
+sklearn MLP & 2048.20 & 99.51 \\
+PyTorch MLP & 1073.61 & 53.72 \\
+ARIMA & \underline{756.47} & 35.29 \\
+PyTorch MLP + Sim & \textbf{\underline{645.58}}
+                  & \textbf{\underline{25.83}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+

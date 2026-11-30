@@ -1,0 +1,74 @@
+{
+  "study_name": "mantis2-1904a0fb96-497e7461b7",
+  "model": "mantis2",
+  "search_space_version": "2026-11-28.3",
+  "best_value_inner_mae": 50.27958985737392,
+  "best_params": {
+    "context_days": 56
+  },
+  "best_trial_user_attrs": {
+    "bias": -50.27958985737392,
+    "calls": 12,
+    "inference_seconds_per_call": 0.00870876720485588,
+    "mae": 50.27958985737392,
+    "origin_mae_max": 78.69762420654297,
+    "origin_mae_std": 16.66277745250931,
+    "rmse": 56.491881714474744,
+    "runtime_seconds_per_call": 0.010745318218444785,
+    "training_seconds_per_call": 0.0
+  },
+  "dataset": {
+    "cases": "/workspace/data/INFORME_EPIDEMIOLOGICO_21_11_2023_GERAL.zip",
+    "city": null,
+    "horizon": 14,
+    "stride": 7,
+    "gap_days": 7,
+    "outcome_maturity_days": 14,
+    "outcome_cutoff": "2023-11-07",
+    "inner_origins": [
+      "2023-06-13",
+      "2023-06-20",
+      "2023-06-27",
+      "2023-07-04",
+      "2023-07-11",
+      "2023-07-18",
+      "2023-07-25",
+      "2023-08-01",
+      "2023-08-08",
+      "2023-08-15",
+      "2023-08-22",
+      "2023-08-29"
+    ],
+    "outer_origins": [
+      "2023-09-19",
+      "2023-09-26",
+      "2023-10-03",
+      "2023-10-10",
+      "2023-10-17",
+      "2023-10-24"
+    ]
+  },
+  "cases_sha256": "1904a0fb96b61d021c3cf605e2607dc7497d853d1b651882125ceebdfcd39327",
+  "population": null,
+  "requested_device": "cuda",
+  "actual_device": "cuda",
+  "hardware": "NVIDIA RTX PRO 4500 Blackwell",
+  "seeds": [
+    2024,
+    2025
+  ],
+  "sampler": "tpe",
+  "search_seed": 2024,
+  "max_epochs": 50,
+  "target_trials": 4,
+  "n_jobs": 1,
+  "trial_states": {
+    "COMPLETE": 4
+  },
+  "python_version": "3.13.18",
+  "optuna_version": "5.1.0",
+  "torch_version": "2.15.0+cu132",
+  "model_revision": "mantis-v2.0.0",
+  "objective": "pooled inner-origin MAE on original daily count scale",
+  "outer_warning": "Reused confirmation origins, not a pristine final test."
+}

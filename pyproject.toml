@@ -1,0 +1,32 @@
+[project]
+name = "covid-parana"
+version = "0.1.0"
+description = "COVID-19 case processing and SIRD forecasting for Paraná"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "chronos-forecasting>=2.0",
+    "mantis[v2] @ git+https://github.com/carsondudley1/Mantis.git@mantis-v2.0.0",
+    "matplotlib>=3.7",
+    "numpy>=1.24",
+    "openpyxl>=3.1",
+    "optuna>=4.0",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "scikit-learn>=1.3",
+    "statsmodels>=0.14",
+    "timesfm[torch]>=3.0",
+    "tirex-2>=0.5",
+    "torch>=2.2",
+    "tzdata>=2023.3",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=6.0",
+    "ipywidgets>=8.0",
+    "jupyterlab>=4.0",
+]
+
+[tool.uv]
+exclude-newer = "7 days"

@@ -1,0 +1,13 @@
+{
+  "origin": "2023-05-31",
+  "history_start": "2023-05-02",
+  "forecast_start": "2023-06-01",
+  "forecast_end": "2023-06-30",
+  "horizon": 30,
+  "mlp_sim_source": "output/mlp_sim_homogeneous_optuna_20261130_112800/releases/f6a4322818fe47aeeeb615546b5eed182a86c67305f4c0a381d7c3e92a7513a2/seed_ensemble",
+  "mlp_sim_aggregation": "equal-weight predictions across seeds 42,43,44",
+  "other_curves": "seed 42",
+  "scores": "full 243-origin test; other stochastic scores average independent fits",
+  "test_interpretation": "previously examined; exploratory",
+  "original_benchmark_metrics_unchanged": true
+}
